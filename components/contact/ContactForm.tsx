@@ -38,16 +38,9 @@ export function ContactForm() {
     if (!validate()) return;
 
     setStatus("loading");
-    try {
-      // Preparado para integração real — hoje aponta para um endpoint stub.
-      await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-    } catch {
-      // Demonstrativo: seguimos com feedback de sucesso mesmo se o stub falhar.
-    }
+    // Site exportado estaticamente (sem servidor) — sem endpoint para enviar de fato.
+    // Pronto para integração futura (ex.: Formspree, Resend, planilha) trocando este trecho.
+    await new Promise((resolve) => setTimeout(resolve, 900));
     setStatus("success");
     setValues(initialState);
   }
