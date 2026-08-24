@@ -50,7 +50,7 @@ export function ContactForm() {
   }
 
   const fieldClasses =
-    "w-full rounded-xl border border-warm-200 bg-white px-4 py-3 text-sm text-warm-900 placeholder:text-warm-500/60 transition-colors focus:border-sante-primary focus:outline-none";
+    "w-full rounded-xl border border-warm-200 bg-white px-4 py-3 text-sm text-warm-900 placeholder:text-warm-500/60 transition-all duration-200 focus:border-sante-primary focus:outline-none focus:ring-4 focus:ring-sante-primary/10";
 
   if (status === "success") {
     return (
@@ -59,9 +59,21 @@ export function ContactForm() {
         animate={{ opacity: 1, y: 0 }}
         className="flex flex-col items-center justify-center rounded-2xl border border-sante-sage/50 bg-sante-sage-light px-8 py-16 text-center"
       >
-        <span className="flex size-14 items-center justify-center rounded-full bg-white text-sante-primary">
+        <motion.span
+          initial={{ scale: 0.6, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.1 }}
+          className="relative flex size-14 items-center justify-center rounded-full bg-white text-sante-primary"
+        >
+          <motion.span
+            aria-hidden
+            initial={{ scale: 1, opacity: 0.5 }}
+            animate={{ scale: 1.8, opacity: 0 }}
+            transition={{ duration: 0.9, delay: 0.15, ease: "easeOut" }}
+            className="absolute inset-0 rounded-full bg-sante-primary/30"
+          />
           <CheckCircle2 className="size-7" />
-        </span>
+        </motion.span>
         <h3 className="mt-5 font-display text-xl font-semibold text-sante-deep">
           Mensagem enviada com sucesso.
         </h3>

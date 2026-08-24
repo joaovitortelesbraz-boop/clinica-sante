@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
-import { ExamCard } from "@/components/cards/ExamCard";
-import { RevealStagger, RevealItem } from "@/components/ui/SectionReveal";
+import { SectionReveal } from "@/components/ui/SectionReveal";
+import { ExamsExplorer } from "@/components/exams/ExamsExplorer";
 import { exams } from "@/data/exams";
 
 export const metadata: Metadata = {
@@ -17,18 +17,14 @@ export default function ExamesPage() {
       <PageHero
         eyebrow="Exames"
         title="Exames especializados, com orientação clara"
-        description="Investigação precisa para apoiar o diagnóstico e o acompanhamento contínuo da sua saúde, com linguagem acessível em cada etapa."
+        description="Investigação precisa para apoiar o diagnóstico e o acompanhamento contínuo da sua saúde. Selecione um exame ao lado para ver os detalhes."
       />
 
       <section className="py-20 sm:py-28">
         <Container>
-          <RevealStagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {exams.map((exam, i) => (
-              <RevealItem key={exam.slug}>
-                <ExamCard exam={exam} index={i} />
-              </RevealItem>
-            ))}
-          </RevealStagger>
+          <SectionReveal>
+            <ExamsExplorer exams={exams} />
+          </SectionReveal>
 
           <p className="mt-10 max-w-2xl text-sm leading-relaxed text-warm-500">
             As informações acima têm caráter informativo e não substituem a avaliação de um

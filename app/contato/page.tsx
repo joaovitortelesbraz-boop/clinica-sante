@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
-import { SectionReveal } from "@/components/ui/SectionReveal";
+import { SectionReveal, RevealStagger, RevealItem } from "@/components/ui/SectionReveal";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { InstagramIcon } from "@/components/ui/icons/InstagramIcon";
 import { siteConfig, buildWhatsAppLink } from "@/data/siteConfig";
@@ -13,13 +13,6 @@ export const metadata: Metadata = {
 };
 
 const contactItems = [
-  {
-    icon: MessageCircle,
-    label: "WhatsApp",
-    value: siteConfig.phoneDisplay,
-    href: buildWhatsAppLink("Olá! Gostaria de falar com a Clínica Santé."),
-    external: true,
-  },
   {
     icon: Phone,
     label: "Telefone",
@@ -62,37 +55,62 @@ export default function ContatoPage() {
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
-          <SectionReveal className="space-y-3">
-            {contactItems.map((item) => (
-              <div
-                key={item.label}
-                className="flex items-start gap-4 rounded-2xl border border-warm-200 bg-white p-5"
+          <div className="flex flex-col gap-3">
+            <SectionReveal>
+              <a
+                href={buildWhatsAppLink("Olá! Gostaria de falar com a Clínica Santé.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-2xl bg-sante-primary p-6 text-white shadow-lg shadow-sante-deep/15 transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sante-sage-light text-sante-primary">
-                  <item.icon className="size-5" />
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:scale-110">
+                  <MessageCircle className="size-7" />
                 </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-warm-500">
-                    {item.label}
-                  </p>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target={item.external ? "_blank" : undefined}
-                      rel={item.external ? "noopener noreferrer" : undefined}
-                      className="mt-0.5 block text-sm font-medium text-sante-deep hover:text-sante-primary"
-                    >
-                      {item.value}
-                    </a>
-                  ) : (
-                    <p className="mt-0.5 text-sm font-medium text-sante-deep">{item.value}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </SectionReveal>
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-white/70">
+                    Fale agora pelo WhatsApp
+                  </span>
+                  <span className="mt-0.5 block font-display text-xl font-semibold">
+                    {siteConfig.phoneDisplay}
+                  </span>
+                </span>
+              </a>
+            </SectionReveal>
 
-          <SectionReveal delay={0.1} className="rounded-[2rem] border border-warm-200 bg-white p-7 sm:p-10">
+            <RevealStagger className="flex flex-col gap-3">
+              {contactItems.map((item) => (
+                <RevealItem key={item.label}>
+                  <div className="flex items-start gap-4 rounded-2xl border border-warm-200 bg-white p-5">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sante-sage-light text-sante-primary">
+                      <item.icon className="size-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-warm-500">
+                        {item.label}
+                      </p>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target={item.external ? "_blank" : undefined}
+                          rel={item.external ? "noopener noreferrer" : undefined}
+                          className="mt-0.5 block text-sm font-medium text-sante-deep hover:text-sante-primary"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <p className="mt-0.5 text-sm font-medium text-sante-deep">{item.value}</p>
+                      )}
+                    </div>
+                  </div>
+                </RevealItem>
+              ))}
+            </RevealStagger>
+          </div>
+
+          <SectionReveal
+            delay={0.1}
+            className="rounded-[2rem] border border-warm-200 bg-white p-7 sm:p-10"
+          >
             <h2 className="font-display text-2xl font-semibold text-sante-deep">
               Envie uma mensagem
             </h2>

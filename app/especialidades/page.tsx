@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
-import { SpecialtyCard } from "@/components/cards/SpecialtyCard";
+import { SpecialtyAccordionCard } from "@/components/cards/SpecialtyAccordionCard";
 import { RevealStagger, RevealItem } from "@/components/ui/SectionReveal";
 import { specialties } from "@/data/specialties";
 
@@ -17,15 +17,15 @@ export default function EspecialidadesPage() {
       <PageHero
         eyebrow="Especialidades"
         title="Cuidado especializado, em um só lugar"
-        description="Uma equipe multidisciplinar reunida para acompanhar sua saúde com profundidade técnica e atenção humana."
+        description="Uma equipe multidisciplinar reunida para acompanhar sua saúde com profundidade técnica e atenção humana. Toque em cada especialidade para saber mais."
       />
 
       <section className="py-20 sm:py-28">
         <Container>
-          <RevealStagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {specialties.map((s) => (
+          <RevealStagger className="grid gap-6 sm:grid-cols-2">
+            {specialties.map((s, i) => (
               <RevealItem key={s.slug}>
-                <SpecialtyCard specialty={s} long />
+                <SpecialtyAccordionCard specialty={s} offset={i % 2 === 1} />
               </RevealItem>
             ))}
           </RevealStagger>

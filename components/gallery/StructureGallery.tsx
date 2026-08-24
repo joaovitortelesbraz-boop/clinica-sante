@@ -40,12 +40,17 @@ export function StructureGallery({ images }: { images: GalleryImage[] }) {
                 alt={img.alt}
                 fill
                 sizes="(max-width: 640px) 100vw, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-sante-deep/0 transition-colors duration-300 group-hover:bg-sante-deep/30" />
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <div className="absolute inset-0 bg-sante-deep/0 transition-colors duration-300 group-hover:bg-sante-deep/35" />
+              <span className="absolute left-4 top-4 flex size-8 items-center justify-center rounded-full bg-white/15 text-xs font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="absolute inset-x-0 bottom-0 flex translate-y-2 items-center justify-between p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 <span className="text-sm font-medium text-white">{img.caption}</span>
-                <Expand className="size-4 text-white" />
+                <span className="flex size-8 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm">
+                  <Expand className="size-4 text-white" />
+                </span>
               </div>
             </motion.button>
           </RevealItem>

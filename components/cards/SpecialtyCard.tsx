@@ -43,7 +43,7 @@ export function SpecialtyCard({
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="group flex h-full flex-col rounded-2xl border border-warm-200 bg-white p-7 shadow-sm shadow-sante-deep/5 transition-shadow duration-300 hover:shadow-lg hover:shadow-sante-deep/10"
     >
-      <span className="flex size-12 items-center justify-center rounded-xl bg-sante-sage-light text-sante-primary transition-colors duration-300 group-hover:bg-sante-primary group-hover:text-white">
+      <span className="flex size-12 items-center justify-center rounded-xl bg-sante-sage-light text-sante-primary transition-all duration-300 group-hover:-rotate-6 group-hover:scale-105 group-hover:bg-sante-primary group-hover:text-white">
         <Icon className="size-6" aria-hidden />
       </span>
       <h3 className="mt-5 font-display text-lg font-semibold text-sante-deep">

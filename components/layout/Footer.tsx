@@ -7,7 +7,19 @@ import { InstagramIcon } from "@/components/ui/icons/InstagramIcon";
 
 export function Footer() {
   return (
-    <footer className="border-t border-warm-200 bg-white">
+    <footer className="relative border-t border-warm-200 bg-white">
+      <svg
+        aria-hidden
+        viewBox="0 0 600 24"
+        preserveAspectRatio="none"
+        className="absolute -top-px h-6 w-full text-sante-sage-light"
+      >
+        <path
+          d="M0 12 C 75 0, 150 24, 225 12 S 375 0, 450 12 S 570 22, 600 10 V0 H0 Z"
+          fill="currentColor"
+        />
+      </svg>
+
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-display text-lg font-semibold text-sante-deep">
